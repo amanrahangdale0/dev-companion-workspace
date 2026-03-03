@@ -1,7 +1,7 @@
 import Editor, { OnMount } from '@monaco-editor/react';
 import { useApp } from '@/context/AppContext';
 import { useRef, useCallback } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 
 const LANGUAGE_OPTIONS = [
   { value: 'javascript', label: 'JavaScript' },
@@ -21,8 +21,6 @@ const CodeEditor = () => {
 
   const handleEditorMount: OnMount = (editor) => {
     editorRef.current = editor;
-
-    // Capture selection changes
     editor.onDidChangeCursorSelection(() => {
       const selection = editor.getModel()?.getValueInRange(editor.getSelection()!);
       if (selection) setSelectedText(selection);
@@ -36,30 +34,30 @@ const CodeEditor = () => {
   }, [activeFileId, updateFileContent]);
 
   const handleAskAIClick = () => {
-    if (selectedText) {
-      handleAskAI(selectedText);
-    }
+    if (selectedText) handleAskAI(selectedText);
   };
 
   if (!activeFile) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-background">
-        <div className="text-center text-muted-foreground">
+      <div className="flex-1 flex items-center justify-center bg-background h-full">
+        <div className="text-center text-muted-foreground/40">
           <FileIcon />
-          <p className="text-sm mt-2">Select a file to start editing</p>
+          <p className="text-sm mt-3 font-light">Select a file to start editing</p>
+          <p className="text-xs mt-1 text-muted-foreground/25">or create a new file from the toolbar</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-background">
-      {/* Editor toolbar */}
-      <div className="h-9 bg-ide-darkest border-b border-border flex items-center justify-between px-3">
-        <div className="flex items-center gap-2">
-          {/* Tab */}
-          <div className="flex items-center gap-1.5 bg-background px-3 py-1 rounded-t text-xs text-foreground border-t-2 border-t-primary">
-            <span>{activeFile.name}</span>
+    <div className="flex-1 flex flex-col bg-background h-full">
+      {/* Tab bar */}
+      <div className="h-9 bg-ide-darkest flex items-center justify-between px-2 border-b border-border/40">
+        <div className="flex items-center">
+          {/* Active tab */}
+          <div className="flex items-center gap-1.5 bg-background px-3 py-1.5 text-[12px] text-foreground/90 border-t-[2px] border-t-primary rounded-t-sm relative">
+            <span className="font-medium">{activeFile.name}</span>
+            <X size={12} className="text-muted-foreground/40 hover:text-foreground cursor-pointer ml-1 transition-colors" />
           </div>
         </div>
 
@@ -68,7 +66,7 @@ const CodeEditor = () => {
           <select
             value={editorLanguage}
             onChange={(e) => setEditorLanguage(e.target.value)}
-            className="bg-ide-medium text-foreground text-[11px] px-2 py-0.5 rounded border border-border outline-none focus:ring-1 focus:ring-primary"
+            className="bg-ide-medium/50 text-muted-foreground text-[10px] px-2 py-1 rounded border border-border/40 outline-none focus:ring-1 focus:ring-primary/50 hover:text-foreground transition-colors cursor-pointer"
           >
             {LANGUAGE_OPTIONS.map(opt => (
               <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -79,16 +77,16 @@ const CodeEditor = () => {
           <button
             onClick={handleAskAIClick}
             disabled={!selectedText}
-            className="flex items-center gap-1 bg-primary/10 text-primary text-[11px] px-2 py-0.5 rounded hover:bg-primary/20 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            className="flex items-center gap-1 bg-primary/10 text-primary text-[10px] px-2.5 py-1 rounded-md hover:bg-primary/20 disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-150 active:scale-[0.97]"
           >
-            <Sparkles size={12} />
-            <span>Ask AI</span>
+            <Sparkles size={11} />
+            <span className="font-medium">Ask AI</span>
           </button>
         </div>
       </div>
 
       {/* Monaco Editor */}
-      <div className="flex-1">
+      <div className="flex-1 min-h-0">
         <Editor
           height="100%"
           language={editorLanguage}
@@ -99,9 +97,10 @@ const CodeEditor = () => {
           options={{
             fontSize: 13,
             fontFamily: "'JetBrains Mono', monospace",
-            minimap: { enabled: true, scale: 1 },
+            fontLigatures: true,
+            minimap: { enabled: true, scale: 1, renderCharacters: false },
             scrollBeyondLastLine: false,
-            padding: { top: 8 },
+            padding: { top: 12, bottom: 12 },
             lineNumbers: 'on',
             renderLineHighlight: 'line',
             bracketPairColorization: { enabled: true },
@@ -111,6 +110,13 @@ const CodeEditor = () => {
             smoothScrolling: true,
             cursorBlinking: 'smooth',
             cursorSmoothCaretAnimation: 'on',
+            lineHeight: 20,
+            letterSpacing: 0.3,
+            scrollbar: {
+              verticalScrollbarSize: 6,
+              horizontalScrollbarSize: 6,
+              verticalSliderSize: 6,
+            },
           }}
         />
       </div>
@@ -119,7 +125,7 @@ const CodeEditor = () => {
 };
 
 const FileIcon = () => (
-  <svg className="w-12 h-12 mx-auto text-muted-foreground/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
+  <svg className="w-14 h-14 mx-auto text-muted-foreground/15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8">
     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
     <polyline points="14 2 14 8 20 8" />
   </svg>
