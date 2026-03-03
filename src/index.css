@@ -109,3 +109,11 @@
 ::selection {
   background: hsl(207, 90%, 54%, 0.3);
 }
+
+/* IDE utility classes */
+@layer components {
+  .ide-topbar-btn {
+    @apply flex items-center gap-1 px-2 py-1 text-[11px] text-muted-foreground rounded transition-colors;
+    @apply hover:bg-muted hover:text-foreground;
+  }
+}
