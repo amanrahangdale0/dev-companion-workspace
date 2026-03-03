@@ -3,23 +3,32 @@ import Sidebar from './Sidebar';
 import CodeEditor from './CodeEditor';
 import ChatPanel from './ChatPanel';
 import StatusBar from './StatusBar';
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from '@/components/ui/resizable';
 
 const MainLayout = () => {
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden">
+    <div className="h-screen w-screen flex flex-col overflow-hidden bg-background">
       <TopBar />
-      <div className="flex flex-1 overflow-hidden">
-        <Sidebar />
-        <div className="flex-1 flex flex-col overflow-hidden">
-          {/* Editor area - takes ~60% height */}
-          <div className="flex-[3] min-h-0 overflow-hidden">
-            <CodeEditor />
-          </div>
-          {/* Chat panel - takes ~40% height */}
-          <div className="flex-[2] min-h-0 overflow-hidden">
-            <ChatPanel />
-          </div>
-        </div>
+      <div className="flex-1 overflow-hidden">
+        <ResizablePanelGroup direction="horizontal" className="h-full">
+          {/* Sidebar */}
+          <ResizablePanel defaultSize={18} minSize={12} maxSize={30}>
+            <Sidebar />
+          </ResizablePanel>
+          <ResizableHandle />
+          {/* Main content: editor + chat */}
+          <ResizablePanel defaultSize={82} minSize={50}>
+            <ResizablePanelGroup direction="vertical" className="h-full">
+              <ResizablePanel defaultSize={65} minSize={30}>
+                <CodeEditor />
+              </ResizablePanel>
+              <ResizableHandle />
+              <ResizablePanel defaultSize={35} minSize={20}>
+                <ChatPanel />
+              </ResizablePanel>
+            </ResizablePanelGroup>
+          </ResizablePanel>
+        </ResizablePanelGroup>
       </div>
       <StatusBar />
     </div>
