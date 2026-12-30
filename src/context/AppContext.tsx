@@ -44,25 +44,25 @@ const MOCK_FILES: FileItem[] = [
     id: '1',
     name: 'main.py',
     language: 'python',
-    content: `# ADPT DevOS - Main Entry Point\n\ndef main():\n    print("Hello from ADPT DevOS!")\n    # TODO: Initialize application\n    setup_environment()\n    run_pipeline()\n\ndef setup_environment():\n    """Configure the development environment."""\n    pass\n\ndef run_pipeline():\n    """Execute the main processing pipeline."""\n    pass\n\nif __name__ == "__main__":\n    main()\n`,
+    content: `# Dev Companion - Main Entry Point\n\ndef main():\n    print("Hello from Dev Companion!")\n    # TODO: Initialize application\n    setup_environment()\n    run_pipeline()\n\ndef setup_environment():\n    """Configure the development environment."""\n    pass\n\ndef run_pipeline():\n    """Execute the main processing pipeline."""\n    pass\n\nif __name__ == "__main__":\n    main()\n`,
   },
   {
     id: '2',
     name: 'index.js',
     language: 'javascript',
-    content: `// ADPT DevOS - JavaScript Module\n\nconst express = require('express');\nconst app = express();\n\napp.get('/', (req, res) => {\n  res.json({ status: 'ADPT DevOS Running' });\n});\n\napp.listen(3000, () => {\n  console.log('Server running on port 3000');\n});\n`,
+    content: `// Dev Companion - JavaScript Module\n\nconst express = require('express');\nconst app = express();\n\napp.get('/', (req, res) => {\n  res.json({ status: 'Dev Companion Running' });\n});\n\napp.listen(3000, () => {\n  console.log('Server running on port 3000');\n});\n`,
   },
   {
     id: '3',
     name: 'App.java',
     language: 'java',
-    content: `// ADPT DevOS - Java Application\n\npublic class App {\n    public static void main(String[] args) {\n        System.out.println("ADPT DevOS initialized");\n        \n        // TODO: Connect to AI backend\n        AIService service = new AIService();\n        service.initialize();\n    }\n}\n\nclass AIService {\n    public void initialize() {\n        // Future: API integration point\n    }\n}\n`,
+    content: `// Dev Companion - Java Application\n\npublic class App {\n    public static void main(String[] args) {\n        System.out.println("Dev Companion initialized");\n        \n        // TODO: Connect to AI backend\n        AIService service = new AIService();\n        service.initialize();\n    }\n}\n\nclass AIService {\n    public void initialize() {\n        // Future: API integration point\n    }\n}\n`,
   },
   {
     id: '4',
     name: 'config.json',
     language: 'json',
-    content: `{\n  "appName": "ADPT DevOS",\n  "version": "0.1.0",\n  "ai": {\n    "provider": "openai",\n    "model": "gpt-4",\n    "endpoint": "https://api.example.com/v1"\n  },\n  "editor": {\n    "theme": "vs-dark",\n    "fontSize": 14,\n    "tabSize": 2\n  }\n}\n`,
+    content: `{\n  "appName": "Dev Companion",\n  "version": "0.1.0",\n  "ai": {\n    "provider": "openai",\n    "model": "gpt-4",\n    "endpoint": "https://api.example.com/v1"\n  },\n  "editor": {\n    "theme": "vs-dark",\n    "fontSize": 14,\n    "tabSize": 2\n  }\n}\n`,
   },
 ];
 
@@ -75,7 +75,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     {
       id: 'welcome',
       role: 'assistant',
-      content: 'Welcome to ADPT DevOS! I\'m your AI assistant. Select code and click "Ask AI" or type a question below.',
+      content: 'Welcome to Dev Companion! I\'m your AI assistant. Select code and click "Ask AI" or type a question below.',
       timestamp: new Date(),
     },
   ]);
@@ -97,7 +97,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       id: Date.now().toString(),
       name,
       language,
-      content: `// ${name}\n// Created in ADPT DevOS\n`,
+      content: `// ${name}\n// Created in Dev Companion\n`,
     };
     setFiles(prev => [...prev, newFile]);
     setActiveFileId(newFile.id);
@@ -121,7 +121,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   const handleAskAI = useCallback((selectedCode: string) => {
     // Future: call backend API with selected code
-    console.log('[ADPT DevOS] Ask AI about selection:', selectedCode);
+    console.log('[Dev Companion] Ask AI about selection:', selectedCode);
     addChatMessage('user', `Explain this code:\n\`\`\`\n${selectedCode}\n\`\`\``);
     // Future: Replace with actual API call
     setTimeout(() => {
@@ -131,7 +131,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   const sendMessageToAI = useCallback((message: string) => {
     // Future: call AI API endpoint
-    console.log('[ADPT DevOS] Send to AI:', message);
+    console.log('[Dev Companion] Send to AI:', message);
     addChatMessage('user', message);
     // Future: Replace echo with actual API response
     setTimeout(() => {
@@ -141,16 +141,16 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   const openFile = useCallback(() => {
     // Future: window.api.openFile() via Electron IPC
-    console.log('[ADPT DevOS] Open file dialog - IPC placeholder');
+    console.log('[Dev Companion] Open file dialog - IPC placeholder');
     // Future: Integrate with Electron's dialog.showOpenDialog
   }, []);
 
   const saveFile = useCallback(() => {
     // Future: window.api.saveFile() via Electron IPC
-    console.log('[ADPT DevOS] Save file - IPC placeholder');
+    console.log('[Dev Companion] Save file - IPC placeholder');
     const activeFile = getActiveFile();
     if (activeFile) {
-      console.log('[ADPT DevOS] Saving:', activeFile.name, activeFile.content.length, 'chars');
+      console.log('[Dev Companion] Saving:', activeFile.name, activeFile.content.length, 'chars');
     }
   }, [getActiveFile]);
 

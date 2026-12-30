@@ -22,10 +22,8 @@ const TopBar = () => {
       <div className="flex items-center gap-1">
         {/* Brand */}
         <div className="flex items-center gap-2 mr-5">
-          <div className="w-5 h-5 rounded-md bg-primary/90 flex items-center justify-center ide-depth-1">
-            <span className="text-primary-foreground text-[10px] font-bold font-mono leading-none">A</span>
-          </div>
-          <span className="text-foreground/90 text-[13px] font-semibold tracking-wide">ADPT DevOS</span>
+          <img src="/brand.png" width={24} height={24} alt="" className="shrink-0 rounded-md" />
+          <span className="text-foreground/90 text-[13px] font-semibold tracking-wide">Dev Companion</span>
         </div>
 
         <div className="w-px h-4 bg-border/40 mr-1" />
